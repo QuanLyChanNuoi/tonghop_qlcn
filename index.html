@@ -2,13 +2,19 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Hệ thống Điều tra Chăn nuôi Hàng quý | Chi cục Chăn nuôi và Thú y TP.HCM</title>
+  <title>Phần mềm Điều tra & Cập nhật tình hình chăn nuôi | Chi cục Chăn nuôi và Thú y TP.HCM</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <link rel="icon" type="image/x-icon" href="https://chicuccntyhcm.gov.vn/favicon.ico">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background-color: #005baa; font-family: system-ui, -apple-system, sans-serif; }
-    /* Khung nhúng toàn màn hình: Tự động ẩn 100% thanh cảnh báo màu xám của Google Apps Script */
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh; /* Tránh bị che bởi thanh địa chỉ trên trình duyệt di động */
+      overflow: hidden;
+      background-color: #005baa;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
     #appFrame {
       width: 100%;
       height: 100%;
@@ -18,9 +24,8 @@
   </style>
 </head>
 <body>
-  <!-- THAY ĐƯỜNG LINK /exec CỦA BẠN VÀO THUỘC TÍNH src="..." BÊN DƯỚI -->
   <iframe id="appFrame"
-    src="https://script.google.com/macros/s/AKfycbxu64voJUTDZ_C5lUunQrvP6waNGB78D14L_lojJr5yaJ9orW4yYHPtEzPnv-afR4UHaQ/exec"
+    src="https://script.google.com/macros/s/AKfycbyjXvllZ_8hW2NjE27xtnTvs-HtjOAWVlw3dwtbuigFp_AWC67milLvXffbIEKkz1ml/exec"
     allow="geolocation; microphone; camera; clipboard-read; clipboard-write">
   </iframe>
 </body>

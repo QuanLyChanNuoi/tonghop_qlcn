@@ -6,27 +6,136 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <link rel="icon" type="image/x-icon" href="https://chicuccntyhcm.gov.vn/favicon.ico">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
     html, body {
       width: 100%;
       height: 100%;
-      height: 100dvh; /* Tránh bị che bởi thanh địa chỉ trên trình duyệt di động */
+      height: 100dvh;
       overflow: hidden;
       background-color: #005baa;
       font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
     }
-    #appFrame {
+    .frames-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .app-frame {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: none;
+      display: none;
+      background-color: #005baa;
+    }
+    .app-frame.active {
       display: block;
+    }
+    .tab-bar {
+      display: flex;
+      align-items: stretch;
+      background-color: #00427d;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 8px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .tab-btn.active {
+      background-color: #ffffff;
+      color: #005baa;
+    }
+    .reload-btn {
+      padding: 0 14px;
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .reload-btn:active {
+      background-color: rgba(255, 255, 255, 0.12);
     }
   </style>
 </head>
 <body>
-  <iframe id="appFrame"
-    src="https://script.google.com/macros/s/AKfycbyjXvllZ_8hW2NjE27xtnTvs-HtjOAWVlw3dwtbuigFp_AWC67milLvXffbIEKkz1ml/exec"
-    allow="geolocation; microphone; camera; clipboard-read; clipboard-write">
-  </iframe>
+  <div class="frames-container">
+    <iframe
+      id="appFrame1"
+      class="app-frame active"
+      src="https://script.google.com/macros/s/AKfycbyjXvllZ_8hW2NjE27xtnTvs-HtjOAWVlw3dwtbuigFp_AWC67milLvXffbIEKkz1ml/exec"
+      allow="geolocation *; microphone *; camera *; clipboard-read; clipboard-write"
+      loading="eager">
+    </iframe>
+
+    <iframe
+      id="appFrame2"
+      class="app-frame"
+      data-src="https://script.google.com/macros/s/AKfycbwaPQK3h_kN05ROj4wNCJyBjJLjNjHKfh9ZWOa_Uh1Ec_QA2ySzJVRG5zM3xYRn1kyt/exec"
+      allow="geolocation *; microphone *; camera *; clipboard-read; clipboard-write"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <nav class="tab-bar" aria-label="Chuyển đổi khung ứng dụng">
+    <button type="button" class="tab-btn active" data-target="appFrame1" onclick="switchFrame('appFrame1', this)">
+      Khung 1: Điều tra
+    </button>
+    <button type="button" class="tab-btn" data-target="appFrame2" onclick="switchFrame('appFrame2', this)">
+      Khung 2: Cập nhật
+    </button>
+    <button type="button" class="reload-btn" title="Tải lại khung hiện tại" onclick="reloadActiveFrame()">
+      ↻
+    </button>
+  </nav>
+
+  <script>
+    function switchFrame(frameId, btnEl) {
+      const frames = document.querySelectorAll('.app-frame');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      frames.forEach(frame => {
+        frame.classList.toggle('active', frame.id === frameId);
+      });
+
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn === btnEl);
+      });
+
+      const targetFrame = document.getElementById(frameId);
+      if (targetFrame && !targetFrame.getAttribute('src') && targetFrame.dataset.src) {
+        targetFrame.setAttribute('src', targetFrame.dataset.src);
+      }
+    }
+
+    function reloadActiveFrame() {
+      const activeFrame = document.querySelector('.app-frame.active');
+      if (!activeFrame) return;
+
+      const currentSrc = activeFrame.getAttribute('src') || activeFrame.dataset.src;
+      if (currentSrc && !currentSrc.includes('LINK_APP_THU_2')) {
+        activeFrame.setAttribute('src', currentSrc);
+      }
+    }
+  </script>
 </body>
 </html>
